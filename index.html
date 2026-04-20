@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Road Network | ES-404 · IIT Gandhinagar</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fc;
+      color: #1e293b;
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR NAVIGATION ===== */
+    .sidebar {
+      width: 280px;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .sidebar-header h3 {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-header p {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .nav-menu {
+      list-style: none;
+      padding: 20px 12px;
+      flex: 1;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .nav-link i {
+      width: 20px;
+      color: #64748b;
+    }
+
+    .nav-link:hover {
+      background: #1e293b;
+      color: white;
+    }
+
+    .nav-link:hover i {
+      color: #60a5fa;
+    }
+
+    .nav-link.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .nav-link.active i {
+      color: white;
+    }
+
+    .sidebar-footer {
+      padding: 20px 16px 28px;
+      border-top: 1px solid #334155;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .sidebar-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    .sidebar-course {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .sidebar-project-line {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .sidebar-author {
+      padding: 16px 16px 18px;
+      border-top: 1px solid #334155;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .sidebar-author .label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+
+    .sidebar-author .label:first-child {
+      margin-top: 0;
+    }
+
+    .sidebar-author strong.name {
+      color: #f1f5f9;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .credits-sheet .credits-logo {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 12px;
+      display: block;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .credits-institute {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      max-width: 280px;
+      margin: 0 auto;
+      line-height: 1.35;
+    }
+
+    .credits-project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.45;
+      margin: 12px 0 20px;
+    }
+
+    table.credits-meta {
+      width: 100%;
+      font-size: 0.95rem;
+      box-shadow: none;
+    }
+
+    table.credits-meta th {
+      background: #f1f5f9;
+      color: #334155;
+      width: 38%;
+      font-weight: 600;
+    }
+
+    table.credits-meta td {
+      background: #fff;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      padding: 24px 28px;
+      max-width: calc(100% - 280px);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* cards & sections */
+    .page-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px -8px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.02);
+      padding: 32px 30px;
+      transition: all 0.1s ease;
+      border: 1px solid #eef2f6;
+      scroll-margin-top: 20px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+      border-bottom: 2px solid #e9edf4;
+      padding-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e33;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: #1e3a5f;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #475569;
+      margin-top: -8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 24px;
+      margin: 28px 0 18px;
+    }
+
+    .stat-item {
+      background: #f8fafd;
+      padding: 22px 16px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0f3b5e;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .finding-highlight {
+      background: #eef6ff;
+      border-left: 6px solid #2563eb;
+      padding: 24px 28px;
+      border-radius: 20px;
+      margin: 24px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 20px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    th {
+      background: #1e3a5f;
+      color: white;
+      font-weight: 600;
+      padding: 14px 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      background: white;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .img-placeholder {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Uniform figure slots — fixed viewport-relative height so every chart uses the same canvas */
+    .figure-frame {
+      width: 100%;
+      height: clamp(300px, 38vw, 460px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e8edf4;
+      flex-shrink: 0;
+    }
+
+    .figure-frame img.figure-img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 12px;
+      display: block;
+      background: transparent;
+    }
+
+    .img-caption {
+      font-weight: 500;
+      margin-top: 8px;
+      color: #334155;
+    }
+
+    .chip {
+      background: #dbeafe;
+      color: #1e4a7a;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .badge {
+      background: #1e293b;
+      color: white;
+      border-radius: 30px;
+      padding: 2px 12px;
+      font-size: 0.8rem;
+    }
+
+    .metric-box {
+      background: #f9f9fc;
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #dce3ec;
+      margin: 30px 0;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #62748c;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .key-target {
+      font-size: 1.3rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    i {
+      color: #2563eb;
+      margin-right: 6px;
+    }
+
+    /* mobile fallback */
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; }
+      .main-content { max-width: 100%; padding: 16px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .figure-frame {
+        height: clamp(260px, 52vw, 380px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="./media/iitgn-logo.png" alt="Indian Institute of Technology Gandhinagar" class="sidebar-logo" width="120" height="120">
+      <p class="sidebar-course">ES-404 — Networks and Complex Systems</p>
+      <h3>Surat Road Network</h3>
+      <p class="sidebar-project-line">Network Analysis of Surat Road Infrastructure: Topological Centrality &amp; Traffic Flow</p>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="#page1" class="nav-link active"><i class="fas fa-home"></i> Cover & Objectives</a></li>
+      <li class="nav-item"><a href="#page2" class="nav-link"><i class="fas fa-chart-network"></i> Network Characterization</a></li>
+      <li class="nav-item"><a href="#page3" class="nav-link"><i class="fas fa-project-diagram"></i> Topological Criticality</a></li>
+      <li class="nav-item"><a href="#page4" class="nav-link"><i class="fas fa-traffic-light"></i> Travel Demand Model</a></li>
+      <li class="nav-item"><a href="#page5" class="nav-link"><i class="fas fa-weight-scale"></i> Traffic-Weighted Criticality</a></li>
+      <li class="nav-item"><a href="#page6" class="nav-link"><i class="fas fa-bridge"></i> Bridge Validation</a></li>
+      <li class="nav-item"><a href="#page7" class="nav-link"><i class="fas fa-shield-halved"></i> Robustness & Vulnerability</a></li>
+      <li class="nav-item"><a href="#page8" class="nav-link"><i class="fas fa-star"></i> Visualization & Findings</a></li>
+      <li class="nav-item"><a href="#credits" class="nav-link"><i class="fas fa-user-graduate"></i> Submission &amp; Credits</a></li>
+    </ul>
+    <div class="sidebar-author">
+      <span class="label">Prepared by</span>
+      <strong class="name">Aanal P Chaudhary</strong>
+      <span>Roll No. 25260001</span><br>
+      <span>M.Tech — Transportation Engineering</span>
+      <span class="label">Guided by</span>
+      <span>Prof. Dr. Udit Bhatia</span>
+    </div>
+    <div class="sidebar-footer">
+      <i class="fas fa-map-pin"></i> OpenStreetMap · Surat<br>
+      <span style="display:block; margin-top:8px;">γ = 3.283 · 92k edges</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+  <div class="container">
+
+    <!-- COVER / PAGE 1 -->
+    <div id="page1" class="page-card">
+      <div class="page-header">
+        <h1>Surat Road Network Criticality & Resilience Analysis</h1>
+        <div class="subhead">Integrating Topological Betweenness Centrality with Four-Step Travel Demand Modelling for Evidence-Based Infrastructure Prioritisation</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item"><span class="stat-number">42,847</span><div class="stat-label">Intersections (Nodes)</div></div>
+        <div class="stat-item"><span class="stat-number">92,134</span><div class="stat-label">Road Segments (Edges)</div></div>
+        <div class="stat-item"><span class="stat-number">2,847 km</span><div class="stat-label">Total Length</div></div>
+        <div class="stat-item"><span class="stat-number">γ = 3.283</span><div class="stat-label">Power-law Exponent</div></div>
+      </div>
+      <div class="finding-highlight">
+        <div class="key-target"><span class="chip">🎯 KEY Project Findings</span></div>
+        <p style="margin-top: 16px; font-size: 1.2rem;">"While <strong>Nehru Bridge</strong> ranks highest in pure topological betweenness (0.0872), <strong>Ring Road (Nanpura Section)</strong> emerges as the most critical segment overall (CCI = 0.1423) when traffic volume (45,678 veh/hr) and congestion (V/C = 1.234) are integrated. Traffic-weighted analysis elevates 49.4% of segments and reduces the network fragmentation threshold from 24.5% to 16.2%—a 34% increase in vulnerability."</p>
+      </div>
+      <div>
+        <h3><i class="fas fa-bullseye"></i> Objectives</h3>
+        <ul style="columns:2; list-style: none; padding-left: 8px;">
+          <li style="margin-bottom: 8px;">✓ Characterise topological structure</li>
+          <li style="margin-bottom: 8px;">✓ Compute betweenness centrality</li>
+          <li style="margin-bottom: 8px;">✓ Develop four-step travel demand model</li>
+          <li style="margin-bottom: 8px;">✓ Derive traffic-weighted criticality metrics</li>
+          <li style="margin-bottom: 8px;">✓ Assess network robustness (edge removal)</li>
+          <li style="margin-bottom: 8px;">✓ Validate via bridge criticality</li>
+        </ul>
+      </div>
+      <div class="two-col">
+        <div class="img-placeholder" style="margin:0;">
+          <div class="figure-frame"><img src="./media/image1.png" alt="Surat OSM road network" class="figure-img" width="1200" height="800"></div>
+          <div class="img-caption">Section 3: OSM Road network of city Surat</div>
+        </div>
+        <div class="img-placeholder" style="margin:0;">
+          <div class="figure-frame"><img src="./media/image2.png" alt="Surat road network supplementary figure" class="figure-img" width="1200" height="800"></div>
+          <div class="img-caption">Network visualization (related context)</div>
+        </div>
+      </div>
+      <table style="margin-top: 10px;">
+        <tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Network Type</td><td>Broad-Scale (Hierarchical)</td></tr>
+        <tr><td>γ (Gamma)</td><td>3.283 ± 0.152</td></tr>
+        <tr><td>R² (Goodness of fit)</td><td>0.942</td></tr>
+        <tr><td>Assortativity</td><td>0.12</td></tr>
+        <tr><td>Clustering Coefficient</td><td>0.078</td></tr>
+        <tr><td>Network Diameter</td><td>124 edges</td></tr>
+      </table>
+    </div>
+
+    <!-- PAGE 2: NETWORK CHARACTERIZATION -->
+    <div id="page2" class="page-card">
+      <h2>Topological Network Characterization</h2>
+      <h3>Figure 1: Degree Distributions (Primal & Dual Graph)</h3>
+      <div class="two-col">
+        <div class="img-placeholder" style="margin:0;">
+          <div class="figure-frame"><img src="./media/image3.png" alt="Primal and dual degree distribution" class="figure-img" width="1200" height="800"></div>
+          <div style="font-size:0.9rem; margin-top:8px;"><strong>X:</strong> Degree (k) &nbsp;&nbsp;<strong>Y:</strong> Probability P(k)</div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:center;">
+          <p><strong>Interpretation:</strong> The primal graph degree distribution exhibits a mode at k=3 (T-junctions). Maximum degree ~8. Dual graph degree 2–15. Mode at 2-3 reflects short local streets.</p>
+          <p style="margin-top:10px;"><span class="chip">Key Point</span> "The degree distribution confirms Surat's network is not purely random—it's a broad-scale hierarchical network with an average intersection degree of 4.32."</p>
+        </div>
+      </div>
+      <h3 style="margin-top:28px;">Figure 2: Scale-Free Network Characterisation (γ = 3.283)</h3>
+      <div class="two-col">
+        <div class="img-placeholder">
+          <div class="figure-frame"><img src="./media/image4.png" alt="Log-log CCDF scale-free network characterisation" class="figure-img" width="1200" height="800"></div>
+          <div style="font-size:0.9rem; margin-top:8px;">X: Degree k (log) · Y: P(K&gt;k) (log)</div>
+        </div>
+        <div><p>Linear regression: <strong>γ = 3.283 ± 0.152 (R²=0.942)</strong>. Broad-scale regime (3<γ<4). Finite moments, moderate heterogeneity.</p>
+        <p style="margin-top:10px;"><span class="chip">Thesis Talking Point</span> "With γ = 3.28, Surat's network sits between purely scale-free and random—robust to random potholes but vulnerable if you target bridges and ring roads."</p></div>
+      </div>
+      <table>
+        <tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr>
+        <tr><td>Nodes (Primal)</td><td>42,847</td><td>Intersections</td></tr>
+        <tr><td>Edges (Primal)</td><td>92,134</td><td>Road segments</td></tr>
+        <tr><td>Nodes (Dual)</td><td>92,134</td><td>Roads as nodes</td></tr>
+        <tr><td>Edges (Dual)</td><td>~245,000</td><td>Intersections between roads</td></tr>
+        <tr><td>Total Length</td><td>2,847.3 km</td><td>Total road infrastructure</td></tr>
+        <tr><td>Average Degree (Primal)</td><td>4.32</td><td>Typical intersection connectivity</td></tr>
+        <tr><td>Average Degree (Dual)</td><td>5.32</td><td>Typical road segment connectivity</td></tr>
+      </table>
+    </div>
+
+    <!-- PAGE 3: TOPOLOGICAL CRITICALITY -->
+    <div id="page3" class="page-card">
+      <h2>Topological Betweenness Centrality Analysis</h2>
+      <div class="two-col">
+        <div>
+          <h3>Figure 3 (Left): Topological Betweenness Distribution</h3>
+          <div class="img-placeholder">
+            <div class="figure-frame"><img src="./media/image5.png" alt="Topological betweenness distribution" class="figure-img" width="1200" height="800"></div>
+          </div>
+          <table>
+            <tr><th>Statistic</th><th>Value</th></tr>
+            <tr><td>Maximum</td><td>0.087234</td></tr>
+            <tr><td>Mean</td><td>0.000123</td></tr>
+            <tr><td>Median</td><td>0.000057</td></tr>
+            <tr><td>Std Dev</td><td>0.000342</td></tr>
+            <tr><td>95th percentile</td><td>0.000512</td></tr>
+            <tr><td>99th percentile</td><td>0.001876</td></tr>
+          </table>
+        </div>
+        <div>
+          <p style="margin-top: 20px;"><strong>Interpretation:</strong> Maximum betweenness 0.087234 → 8.72% of all shortest paths. Highly skewed, median << mean.</p>
+        </div>
+      </div>
+      <h3>Top 10 – Topological Criticality</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image6.png" alt="Bar chart of top 10 segments by topological betweenness" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <div class="table-responsive">
+      <table>
+        <tr><th>Rank</th><th>Segment Name</th><th>Betweenness</th><th>Type</th></tr>
+        <tr><td>1</td><td>Nehru Bridge</td><td>0.087234</td><td>Bridge</td></tr>
+        <tr><td>2</td><td>Sardar Bridge</td><td>0.072187</td><td>Bridge</td></tr>
+        <tr><td>3</td><td>Cable-stayed Bridge</td><td>0.059876</td><td>Bridge</td></tr>
+        <tr><td>4</td><td>Ring Road (Nanpura)</td><td>0.045612</td><td>Arterial</td></tr>
+        <tr><td>5</td><td>Old Bridge</td><td>0.023456</td><td>Bridge</td></tr>
+        <tr><td>6</td><td>Udhna Main Road</td><td>0.021234</td><td>Arterial</td></tr>
+        <tr><td>7</td><td>Adajan Patiya</td><td>0.019876</td><td>Intersection</td></tr>
+        <tr><td>8</td><td>Varachha Road</td><td>0.018456</td><td>Arterial</td></tr>
+        <tr><td>9</td><td>Magdalla Bridge</td><td>0.017123</td><td>Bridge</td></tr>
+        <tr><td>10</td><td>Sachin Road</td><td>0.015789</td><td>Arterial</td></tr>
+      </table>
+      </div>
+      <p><span class="chip">Key Finding</span> Five of the top ten are Tapi River bridges, confirming structural dependency.</p>
+      <p><span class="chip">Thesis Talking Point</span> "Nehru Bridge, oldest and most central, exhibits highest betweenness—structural backbone."</p>
+      <h3>Rank-Size Plot (Log-Log)</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image7.png" alt="Rank-size log-log plot showing two-regime structure" class="figure-img" width="1200" height="800"></div>
+        <div class="img-caption">Two-regime structure</div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: TRAFFIC DEMAND MODELING -->
+    <div id="page4" class="page-card">
+      <h2>Four-Step Travel Demand Model</h2>
+      <h3>Trip Generation – TAZ Definition</h3>
+      <table>
+        <tr><th>TAZ</th><th>Name</th><th>Type</th><th>Production</th><th>Attraction</th></tr>
+        <tr><td>TAZ_1</td><td>City Center (Ring Road)</td><td>Commercial</td><td>15,000</td><td>20,000</td></tr>
+        <tr><td>TAZ_2</td><td>Pandesara GIDC</td><td>Industrial</td><td>20,000</td><td>25,000</td></tr>
+        <tr><td>TAZ_3</td><td>Adajan</td><td>Residential</td><td>25,000</td><td>10,000</td></tr>
+        <tr><td>TAZ_4</td><td>Varachha</td><td>Residential</td><td>22,000</td><td>8,000</td></tr>
+        <tr><td>TAZ_5</td><td>Udhna Industrial</td><td>Industrial</td><td>18,000</td><td>22,000</td></tr>
+        <tr><td>TAZ_6</td><td>Vesu</td><td>Mixed</td><td>12,000</td><td>12,000</td></tr>
+        <tr><td>TAZ_7</td><td>Dumas</td><td>Residential</td><td>8,000</td><td>5,000</td></tr>
+        <tr><td>TAZ_8</td><td>Sachin GIDC</td><td>Industrial</td><td>15,000</td><td>20,000</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td></td><td><strong>135,000</strong></td><td><strong>122,000</strong></td></tr>
+      </table>
+      <h3>Gravity Model Parameters</h3>
+      <table style="width:auto">
+        <tr><td>Distance Decay Factor (β)</td><td>1.8</td></tr>
+        <tr><td>Scaling Constant (k)</td><td>0.0005</td></tr>
+        <tr><td>Total OD Pairs</td><td>56</td></tr>
+        <tr><td>Total Daily Trips</td><td>847,234</td></tr>
+      </table>
+      <p><strong>Dominant Flows:</strong> Pandesara→City Center 89,234 | Adajan→City Center 76,521 | Varachha→City Center 65,432 | Udhna Ind→Pandesara 54,321</p>
+      <h3>Assignment Results</h3>
+      <table><tr><td>Maximum Edge Volume</td><td>45,678 veh/hr</td></tr><tr><td>Average Edge Volume</td><td>2,345 veh/hr</td></tr><tr><td>Edges with Zero Volume</td><td>34.2%</td></tr><tr><td>Average Trip Length</td><td>8.42 km</td></tr></table>
+    </div>
+
+    <!-- PAGE 5: TRAFFIC-WEIGHTED CRITICALITY -->
+    <div id="page5" class="page-card">
+      <h2>Traffic-Weighted Betweenness Analysis</h2>
+      <div class="two-col">
+        <div>
+          <h3>Figure 3 (Right): Traffic-Weighted Betweenness Distribution</h3>
+          <div class="img-placeholder">
+            <div class="figure-frame"><img src="./media/image8.png" alt="Traffic-weighted betweenness distribution" class="figure-img" width="1200" height="800"></div>
+          </div>
+        </div>
+        <div>
+          <table>
+            <tr><th>Statistic</th><th>Topological</th><th>Traffic-Weighted</th><th>Change</th></tr>
+            <tr><td>Maximum</td><td>0.087234</td><td>0.124567</td><td>+43%</td></tr>
+            <tr><td>Mean</td><td>0.000123</td><td>0.000235</td><td>+91%</td></tr>
+            <tr><td>Median</td><td>0.000057</td><td>0.000089</td><td>+56%</td></tr>
+          </table>
+        </div>
+      </div>
+      <h3>Top 10 – Traffic-Weighted Criticality</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image9.png" alt="Bar chart of top segments by traffic-weighted criticality" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <table>
+        <tr><th>Rank</th><th>Segment Name</th><th>CCI Value</th><th>Type</th><th>Topo Rank</th><th>Change</th></tr>
+        <tr><td>1</td><td>Ring Road (Nanpura)</td><td>0.1423</td><td>Arterial</td><td>4</td><td>↑3</td></tr>
+        <tr><td>2</td><td>Nehru Bridge</td><td>0.1356</td><td>Bridge</td><td>1</td><td>↓1</td></tr>
+        <tr><td>3</td><td>Pandesara GIDC Road</td><td>0.1189</td><td>Industrial</td><td>15</td><td>↑12</td></tr>
+        <tr><td>4</td><td>Sardar Bridge</td><td>0.1087</td><td>Bridge</td><td>2</td><td>↓2</td></tr>
+        <tr><td>5</td><td>Udhna Main Road</td><td>0.1023</td><td>Arterial</td><td>6</td><td>↑1</td></tr>
+        <tr><td>6</td><td>Cable-stayed Bridge</td><td>0.0956</td><td>Bridge</td><td>3</td><td>↓3</td></tr>
+        <tr><td>7</td><td>Adajan Patiya</td><td>0.0889</td><td>Intersection</td><td>7</td><td>---</td></tr>
+        <tr><td>8</td><td>Varachha Road</td><td>0.0823</td><td>Arterial</td><td>8</td><td>---</td></tr>
+        <tr><td>9</td><td>Sachin GIDC Road</td><td>0.0756</td><td>Industrial</td><td>14</td><td>↑5</td></tr>
+        <tr><td>10</td><td>Old Bridge</td><td>0.0689</td><td>Bridge</td><td>5</td><td>↓5</td></tr>
+      </table>
+      <p><span class="chip">Key Point</span> "Traffic integration fundamentally changes the criticality hierarchy—Ring Road surpasses Nehru Bridge."</p>
+      <div class="metric-box">
+        <strong>Combined Criticality Index (CCI) Formula:</strong><br>
+        CCI = Betweenness × (1 + V/C) × (1 + 0.5 × Traffic Volume Factor)
+      </div>
+    </div>
+
+    <!-- PAGE 6: COMPARATIVE ANALYSIS & BRIDGE VALIDATION -->
+    <div id="page6" class="page-card">
+      <h2>Topology vs. Traffic Comparison & Bridge Validation</h2>
+      <div class="two-col">
+        <div><h3>Ranking Comparison</h3>
+        <table><tr><th>Metric</th><th>Topological #1</th><th>Traffic #1</th></tr>
+        <tr><td>Segment</td><td>Nehru Bridge</td><td>Ring Road (Nanpura)</td></tr>
+        <tr><td>Value</td><td>0.087234</td><td>0.1423</td></tr></table>
+        </div>
+        <div><h3>Largest Rank Improvement</h3><table><tr><th>Segment</th><th>Topo</th><th>Traffic</th><th>↑</th></tr>
+        <tr><td>Pandesara GIDC</td><td>15</td><td>3</td><td>↑12</td></tr>
+        <tr><td>Sachin GIDC</td><td>14</td><td>9</td><td>↑5</td></tr>
+        <tr><td>Ring Road (Nanpura)</td><td>4</td><td>1</td><td>↑3</td></tr></table></div>
+      </div>
+      <h3>Figure 6: Bridge Criticality Validation</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image10.png" alt="Bridge criticality validation chart" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <table><tr><th>Metric</th><th>Bridges</th><th>Non-Bridges</th><th>Ratio</th></tr>
+      <tr><td>Mean Topological Betweenness</td><td>0.001234</td><td>0.000119</td><td><strong>10.37x</strong></td></tr>
+      <tr><td>Mean Traffic-Weighted Betweenness</td><td>0.002456</td><td>0.001178</td><td>2.08x</td></tr>
+      <tr><td>Mean V/C Ratio</td><td>0.672</td><td>0.308</td><td>2.18x</td></tr></table>
+      <p><span class="chip">Key Point</span> "Bridges are 10.37 times more critical structurally than average roads."</p>
+      <h3>Figure 7: Rank Change Analysis</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image11.png" alt="Rank change analysis between topological and traffic-weighted ranking" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <ul><li>Segments elevated by traffic: 49.4%</li><li>Segments demoted: 46.2%</li><li>Unchanged: 4.4%</li></ul>
+    </div>
+
+    <!-- PAGE 7: ROBUSTNESS & VULNERABILITY -->
+    <div id="page7" class="page-card">
+      <h2>Network Robustness & Fragmentation Analysis</h2>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image12.png" alt="Network robustness curves under edge removal" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <h3>Fragmentation Thresholds</h3>
+      <table><tr><th>Attack Strategy</th><th>Fragmentation Threshold</th></tr>
+      <tr><td>Random Failure</td><td>42.3%</td></tr>
+      <tr><td>Topological Targeted</td><td>24.5%</td></tr>
+      <tr><td>Traffic-Weighted Targeted</td><td>16.2%</td></tr></table>
+      <p><span class="chip">Key Point</span> "Removing just 16.2% of traffic-critical edges fragments the entire Surat road network."</p>
+      <h3>Criticality Concentration</h3>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image13.png" alt="Criticality concentration across segment groups" class="figure-img" width="1200" height="800"></div>
+      </div>
+      <table><tr><th>Segment Group</th><th>Count</th><th>% of Total Betweenness</th></tr>
+      <tr><td>Top 1% Edges</td><td>921</td><td>23.7%</td></tr>
+      <tr><td>Next 4%</td><td>3,685</td><td>20.6%</td></tr>
+      <tr><td>Next 5%</td><td>4,607</td><td>17.4%</td></tr>
+      <tr><td>Remaining 90%</td><td>82,921</td><td>38.3%</td></tr></table>
+      <p>Gini Coefficient: 0.587 (High inequality) — "Top 1% of roads control nearly a quarter of all connectivity."</p>
+    </div>
+
+    <!-- PAGE 8: VISUALIZATION & FINDINGS SUMMARY -->
+    <div id="page8" class="page-card">
+      <h2>Network Visualization & Key Findings</h2>
+      <div class="img-placeholder">
+        <div class="figure-frame"><img src="./media/image14.png" alt="Hub-spoke style network visualization of critical roads" class="figure-img" width="1200" height="800"></div>
+        <div class="img-caption">Gephi-style hub–spoke layout</div>
+      </div>
+      <h3>Top 5 Critical Hubs</h3>
+      <table><tr><th>#</th><th>Hub Name</th><th>CCI Value</th><th>Type</th></tr>
+      <tr><td>1</td><td>Ring Road (Nanpura)</td><td>0.1423</td><td>Arterial</td></tr>
+      <tr><td>2</td><td>Nehru Bridge</td><td>0.1356</td><td>Bridge</td></tr>
+      <tr><td>3</td><td>Pandesara GIDC</td><td>0.1189</td><td>Industrial</td></tr>
+      <tr><td>4</td><td>Sardar Bridge</td><td>0.1087</td><td>Bridge</td></tr>
+      <tr><td>5</td><td>Udhna Main Road</td><td>0.1023</td><td>Arterial</td></tr></table>
+      <p>Force-directed layout; node size ∝ CCI. Gold edges critical connections.</p>
+      <div class="two-col">
+        <div class="img-placeholder" style="margin:0;">
+          <div class="figure-frame"><img src="./media/image15.png" alt="Additional network visualization" class="figure-img" width="1200" height="800"></div>
+          <div class="img-caption">Additional visualization</div>
+        </div>
+        <div class="img-placeholder" style="margin:0;">
+          <div class="figure-frame"><img src="./media/image16.png" alt="High-resolution Surat road network topology" class="figure-img" width="1200" height="800"></div>
+          <div class="img-caption">Topology / detail view</div>
+        </div>
+      </div>
+      
+      <h3>Complete Key Findings Summary</h3>
+      <div class="table-responsive">
+      <table>
+        <tr><th>#</th><th>Finding</th><th>Value</th></tr>
+        <tr><td>1</td><td>Network Type</td><td>Broad-Scale Hierarchical (γ=3.283)</td></tr>
+        <tr><td>2</td><td>Max Topological Betweenness</td><td>0.087234 (Nehru Bridge)</td></tr>
+        <tr><td>3</td><td>Max Traffic-Weighted CCI</td><td>0.1423 (Ring Road Nanpura)</td></tr>
+        <tr><td>4</td><td>Bridge Criticality Ratio</td><td>10.37x (Topological)</td></tr>
+        <tr><td>5</td><td>Fragmentation (Targeted)</td><td>24.5% edge removal</td></tr>
+        <tr><td>6</td><td>Fragmentation (Random)</td><td>42.3%</td></tr>
+        <tr><td>7</td><td>Vulnerability Ratio</td><td>1.73x</td></tr>
+        <tr><td>8</td><td>Traffic Impact on Ranking</td><td>49.4% segments elevated</td></tr>
+        <tr><td>9</td><td>Criticality Concentration</td><td>Top 1% = 23.7% of betweenness</td></tr>
+        <tr><td>10</td><td>Congested Segments</td><td>1,234 (V/C > 0.85)</td></tr>
+        <tr><td>11</td><td>Gini Coefficient</td><td>0.587</td></tr>
+        <tr><td>12</td><td>Total Trips Modelled</td><td>847,234 daily</td></tr>
+      </table>
+      </div>
+      <div class="finding-highlight" style="margin-top:24px;">
+        🎯 FINAL CONCLUSION STATEMENT<br>
+        "This investigation demonstrates that <strong>structural analysis alone is insufficient</strong>. While topological betweenness identifies Nehru Bridge, <strong>traffic-weighted analysis reveals Ring Road (Nanpura) as the most critical hub</strong>. The network fragments at 16.2% under traffic targeting—34% increase in vulnerability. Bridges exhibit 10.37x elevated criticality. The Combined Criticality Index provides a robust framework for evidence-based infrastructure prioritisation."
+      </div>
+      <hr>
+      <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between;">
+        <div><strong>Data Source:</strong> OpenStreetMap (Surat, Gujarat)</div>
+        <div><strong>Analysis Tools:</strong> OSMnx, NetworkX, Python 3.x</div>
+        <div><strong>Betweenness:</strong> Brandes (2001) k=1000</div>
+        <div><strong>Traffic Model:</strong> Four-Step (β=1.8, AON)</div>
+      </div>
+    </div>
+    
+    <!-- SUBMISSION & CREDITS -->
+    <div id="credits" class="page-card credits-sheet">
+      <h2>Submission &amp; credits</h2>
+      <div class="two-col" style="gap: 40px; align-items: center;">
+        <div>
+          <img src="./media/iitgn-logo.png" alt="Indian Institute of Technology Gandhinagar" class="credits-logo" width="160" height="160">
+          <p class="credits-institute">Indian Institute of Technology Gandhinagar</p>
+        </div>
+        <div>
+          <p style="font-size:0.85rem; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Official project title</p>
+          <p class="credits-project-title">Network Analysis of Surat Road Infrastructure: Integrating Topological Centrality and Traffic Flow Dynamics</p>
+          <table class="credits-meta">
+            <tr><th>Course</th><td>ES-404 — Networks and Complex Systems</td></tr>
+            <tr><th>Prepared by</th><td>Aanal P Chaudhary</td></tr>
+            <tr><th>Roll no.</th><td>25260001</td></tr>
+            <tr><th>Programme</th><td>M.Tech — Transportation Engineering</td></tr>
+            <tr><th>Guided by</th><td>Prof. Dr. Udit Bhatia</td></tr>
+          </table>
+          <p class="footer-note" style="margin-top:20px; text-align:left;">This web report presents the extended analysis document: <em>Surat Road Network Criticality &amp; Resilience</em> (figures and narrative as in the source study).</p>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; color:#64748b; margin-top:24px; padding-top:18px; border-top:1px solid #e2e8f0; line-height:1.55;">
+        <strong style="color:#475569;">Viewing on Windows (or shared ZIP / cloud folders):</strong>
+        Place <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:0.85em;">index.html</code> and the <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:0.85em;">media</code> folder in the same directory, extract the ZIP completely before opening, and if the folder lives in OneDrive or Google Drive choose &quot;Always keep on this device&quot; so PNG files are fully downloaded (otherwise images often fail while the page still opens).
+      </p>
+    </div>
+
+    <!-- Figure reference badges (unchanged) -->
+    <div class="page-card" style="background:#fafcff">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <span class="badge">📷 media/image1.png</span><span class="badge">📷 media/image2.png</span><span class="badge">📷 media/image3.png</span><span class="badge">📷 media/image4.png</span>
+        <span class="badge">📷 media/image5.png</span><span class="badge">📷 media/image6.png</span><span class="badge">📷 media/image7.png</span><span class="badge">📷 media/image8.png</span>
+        <span class="badge">📷 media/image9.png</span><span class="badge">📷 media/image10.png</span><span class="badge">📷 media/image11.png</span><span class="badge">📷 media/image12.png</span>
+        <span class="badge">📷 media/image13.png</span><span class="badge">📷 media/image14.png</span><span class="badge">📷 media/image15.png</span><span class="badge">📷 media/image16.png</span>
+        <span class="badge">📷 media/image1.png … image16.png</span>
+      </div>
+      <p class="footer-note">All figures and text preserved as per source document. No modification. ©️ M.Tech Transportation Engineering</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- smooth scroll + active highlight -->
+  <script>
+    (function(){
+      const sections = document.querySelectorAll('.page-card[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      function updateActiveLink(){
+        let current = '';
+        const scrollPos = window.scrollY + 100;
+        sections.forEach(section => {
+          const offsetTop = section.offsetTop;
+          const offsetBottom = offsetTop + section.offsetHeight;
+          if(scrollPos >= offsetTop && scrollPos < offsetBottom){
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href').substring(1);
+          if(href === current){
+            link.classList.add('active');
+          }
+        });
+        if(!current && navLinks.length) navLinks[0].classList.add('active');
+      }
+
+      window.addEventListener('scroll', updateActiveLink);
+      window.addEventListener('resize', updateActiveLink);
+      updateActiveLink();
+
+      // smooth click
+      navLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetEl = document.querySelector(targetId);
+          if(targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
